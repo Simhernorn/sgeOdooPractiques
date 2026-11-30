@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Regnes (destí dels Many2one amb ref) -->
+        <record id="regne_gondor" model="rpg.regne">
+            <field name="name">Gondor</field>
+            <field name="descripcio">Regne dels homes, guardià de la Terra Mitjana.</field>
+        </record>
+        <record id="regne_rohan" model="rpg.regne">
+            <field name="name">Rohan</field>
+            <field name="descripcio">Terra dels senyors dels cavalls.</field>
+        </record>
+
+        <!-- Heroi 1 -->
+        <record id="heroi_aragorn" model="rpg.heroi">
+            <field name="name">Aragorn</field>
+            <field name="classe">guerrer</field>
+            <field name="nivell">20</field>
+            <!-- Imatge des del sistema de fitxers del mòdul -->
+            <field name="imatge" type="base64" file="rpg_heroes/static/img/heroi_1.png"/>
+            <!-- Data calculada: data actual menys 30 dies -->
+            <field name="data_creacio"
+                   eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <!-- Many2one amb ref -->
+            <field name="regne_id" ref="regne_gondor"/>
+            <!-- Many2many: crea habilitats noves i les vincula -->
+            <field name="habilitat_ids" eval="[
+                (0, 0, {'name': 'Espasa Llarga', 'descripcio': 'Atac cos a cos', 'poder': 40}),
+                (0, 0, {'name': 'Rastrejar', 'descripcio': 'Segueix qualsevol pista', 'poder': 20}),
+            ]"/>
+        </record>
+
+        <!-- Heroi 2 -->
+        <record id="heroi_eowyn" model="rpg.heroi">
+            <field name="name">Éowyn</field>
+            <field name="classe">arquer</field>
+            <field name="nivell">15</field>
+            <field name="imatge" type="base64" file="rpg_heroes/static/img/heroi_2.png"/>
+            <field name="data_creacio"
+                   eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="regne_id" ref="regne_rohan"/>
+            <field name="habilitat_ids" eval="[
+                (0, 0, {'name': 'Tir de Precisió', 'descripcio': 'Dispara des de lluny', 'poder': 35}),
+                (0, 0, {'name': 'Cavalcar', 'descripcio': 'Monta a cavall en combat', 'poder': 25}),
+            ]"/>
+        </record>
+
+        <!-- Registres de control per a l'avaluació -->
+        <record id="avaluador_img" model="rpg.avaluador">
+            <field name="nom_model">rpg.heroi</field>
+            <field name="ext_id">rpg_heroes.heroi_aragorn</field>
+            <field name="requisit">img</field>
+        </record>
+        <record id="avaluador_ref" model="rpg.avaluador">
+            <field name="nom_model">rpg.heroi</field>
+            <field name="ext_id">rpg_heroes.heroi_aragorn</field>
+            <field name="requisit">ref</field>
+        </record>
+        <record id="avaluador_dat" model="rpg.avaluador">
+            <field name="nom_model">rpg.heroi</field>
+            <field name="ext_id">rpg_heroes.heroi_aragorn</field>
+            <field name="requisit">dat</field>
+        </record>
+        <record id="avaluador_m2m" model="rpg.avaluador">
+            <field name="nom_model">rpg.heroi</field>
+            <field name="ext_id">rpg_heroes.heroi_aragorn</field>
+            <field name="requisit">m2m</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="rpg_heroes.list">
+      <field name="name">rpg_heroes list</field>
+      <field name="model">rpg_heroes.rpg_heroes</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="rpg_heroes.action_window">
+      <field name="name">rpg_heroes window</field>
+      <field name="res_model">rpg_heroes.rpg_heroes</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="rpg_heroes.action_server">
+      <field name="name">rpg_heroes server</field>
+      <field name="model_id" ref="model_rpg_heroes_rpg_heroes"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="rpg_heroes" id="rpg_heroes.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="rpg_heroes.menu_1" parent="rpg_heroes.menu_root"/>
+    <menuitem name="Menu 2" id="rpg_heroes.menu_2" parent="rpg_heroes.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="rpg_heroes.menu_1_list" parent="rpg_heroes.menu_1"
+              action="rpg_heroes.action_window"/>
+    <menuitem name="Server to list" id="rpg_heroes" parent="rpg_heroes.menu_2"
+              action="rpg_heroes.action_server"/>
+-->
+  </data>
+</odoo>
