@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="rpg_menu_root" name="Joc de Rol"/>
+    <menuitem id="rpg_menu_personatge" name="Personatges" parent="rpg_menu_root"
+              action="rpg_personatge_action" sequence="10"/>
+    <menuitem id="rpg_menu_missio" name="Missions" parent="rpg_menu_root"
+              action="rpg_missio_action" sequence="20"/>
+    <menuitem id="rpg_menu_classe" name="Classes" parent="rpg_menu_root"
+              action="rpg_classe_action" sequence="30"/>
+    <menuitem id="rpg_menu_habilitat" name="Habilitats" parent="rpg_menu_root"
+              action="rpg_habilitat_action" sequence="40"/>
+</odoo>

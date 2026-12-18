@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rpg_gremi_view_list" model="ir.ui.view">
+        <field name="name">rpg.gremi.list</field>
+        <field name="model">rpg.gremi</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="lema"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rpg_gremi_view_form" model="ir.ui.view">
+        <field name="name">rpg.gremi.form</field>
+        <field name="model">rpg.gremi</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom del gremi"/></h1>
+                    </div>
+                    <group>
+                        <field name="lema"/>
+                    </group>
+                    <notebook>
+                        <page string="Membres" name="membres">
+                            <field name="personatge_ids" mode="kanban">
+                                <kanban class="mtg-kanban">
+                                    <field name="color"/>
+                                    <templates>
+                                        <t t-name="card">
+                                            <div t-attf-class="mtg-card mtg-{{record.classe.raw_value}} mtg-color-{{record.color.raw_value}}">
+                                                <div class="mtg-header">
+                                                    <field name="name" class="mtg-name"/>
+                                                    <span class="mtg-level">Nv. <field name="nivell"/></span>
+                                                </div>
+                                                <div class="mtg-art">
+                                                    <field name="image" widget="image" options="{'img_class': 'mtg-img'}"/>
+                                                </div>
+                                                <div class="mtg-type"><field name="classe"/></div>
+                                                <div class="mtg-text">
+                                                    <field name="descripcio"/>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rpg_gremi_action" model="ir.actions.act_window">
+        <field name="name">Gremis</field>
+        <field name="res_model">rpg.gremi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

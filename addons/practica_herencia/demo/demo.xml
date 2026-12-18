@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Comandes base -->
+    <record id="demo_comanda_1" model="restaurant.comanda">
+        <field name="name">COM/0001</field>
+        <field name="data_comanda" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="estat">enviat</field>
+        <field name="instruccions_lliurament">Trucar al timbre de la porta B.</field>
+    </record>
+    <record id="demo_comanda_2" model="restaurant.comanda">
+        <field name="name">COM/0002</field>
+        <field name="data_comanda">2026-01-10 12:00:00</field>
+        <field name="estat">lliurat</field>
+    </record>
+
+    <!-- Comandes urgents (el create() afegeix el prefix URGENT/) -->
+    <record id="demo_urgent_1" model="comanda.urgent">
+        <field name="name">0001</field>
+        <field name="data_comanda" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="estat">enviat</field>
+        <field name="instruccions_lliurament">Entregar abans de les 14:00.</field>
+        <field name="recarrec_urgencia">15.0</field>
+    </record>
+    <record id="demo_urgent_2" model="comanda.urgent">
+        <field name="name">0002</field>
+        <field name="data_comanda" eval="time.strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="estat">esborrany</field>
+        <field name="recarrec_urgencia">3.5</field>
+    </record>
+    <record id="demo_urgent_3" model="comanda.urgent">
+        <field name="name">0003</field>
+        <field name="data_comanda">2026-01-10 13:30:00</field>
+        <field name="estat">lliurat</field>
+        <field name="recarrec_urgencia">8.0</field>
+    </record>
+
+    <!-- Comandes especials (delegació) -->
+    <record id="demo_especial_1" model="comanda.especial">
+        <field name="comanda_id" ref="demo_comanda_1"/>
+        <field name="regal_promocional">Postre gratis</field>
+    </record>
+
+    <!-- Registres per a l'avaluació remota -->
+    <record id="demo_avaluador_classe" model="restaurant.avaluador">
+        <field name="nom_model">restaurant.comanda</field>
+        <field name="model_heretat">restaurant.comanda</field>
+        <field name="tipus_herencia">classe</field>
+    </record>
+    <record id="demo_avaluador_prototip" model="restaurant.avaluador">
+        <field name="nom_model">comanda.urgent</field>
+        <field name="model_heretat">restaurant.comanda</field>
+        <field name="tipus_herencia">prototip</field>
+    </record>
+    <record id="demo_avaluador_delegacio" model="restaurant.avaluador">
+        <field name="nom_model">comanda.especial</field>
+        <field name="model_heretat">restaurant.comanda</field>
+        <field name="tipus_herencia">delegacio</field>
+    </record>
+</odoo>

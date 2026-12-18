@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_restaurant_comanda,restaurant.comanda,model_restaurant_comanda,base.group_user,1,1,1,1
+access_comanda_urgent,comanda.urgent,model_comanda_urgent,base.group_user,1,1,1,1
+access_comanda_especial,comanda.especial,model_comanda_especial,base.group_user,1,1,1,1
+access_restaurant_avaluador,restaurant.avaluador,model_restaurant_avaluador,base.group_user,1,1,1,1

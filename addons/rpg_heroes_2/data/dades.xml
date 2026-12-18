@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="classe_guerrer" model="rpg.classe">
+        <field name="name">Guerrer</field>
+    </record>
+    <record id="classe_mag" model="rpg.classe">
+        <field name="name">Mag</field>
+        <field name="es_mag" eval="True"/>
+        <field name="vida_base">70</field>
+    </record>
+    <record id="classe_lladre" model="rpg.classe">
+        <field name="name">Lladre</field>
+        <field name="vida_base">80</field>
+    </record>
+
+    <record id="missio_drac" model="rpg.missio">
+        <field name="name">Caçar el drac</field>
+        <field name="dificultat">dificil</field>
+        <field name="recompensa_xp">150</field>
+        <field name="state">activa</field>
+        <field name="progres">40</field>
+    </record>
+    <record id="missio_bosc" model="rpg.missio">
+        <field name="name">Explorar el bosc</field>
+        <field name="dificultat">facil</field>
+    </record>
+
+    <record id="personatge_aria" model="rpg.personatge">
+        <field name="name">Aria</field>
+        <field name="classe_id" ref="classe_mag"/>
+        <field name="nivell">12</field>
+        <field name="experiencia">60</field>
+        <field name="vida">45</field>
+        <field name="llegendari" eval="True"/>
+        <field name="state">actiu</field>
+        <field name="missio_id" ref="missio_drac"/>
+    </record>
+    <record id="personatge_borin" model="rpg.personatge">
+        <field name="name">Borin</field>
+        <field name="classe_id" ref="classe_guerrer"/>
+        <field name="nivell">5</field>
+        <field name="vida">20</field>
+    </record>
+
+    <record id="habilitat_foc" model="rpg.habilitat">
+        <field name="name">Bola de foc</field>
+        <field name="poder">60</field>
+        <field name="color">1</field>
+        <field name="personatge_id" ref="personatge_aria"/>
+    </record>
+    <record id="habilitat_escut" model="rpg.habilitat">
+        <field name="name">Escut de ferro</field>
+        <field name="tipus">defensa</field>
+        <field name="poder">30</field>
+        <field name="color">4</field>
+        <field name="personatge_id" ref="personatge_borin"/>
+    </record>
+</odoo>

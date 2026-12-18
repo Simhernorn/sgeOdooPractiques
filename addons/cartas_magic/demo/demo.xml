@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="personatge_aria" model="rpg.personatge">
+        <field name="name">Aria</field>
+        <field name="classe">mag</field>
+        <field name="nivell">12</field>
+        <field name="color">0</field>
+        <field name="descripcio">Domina el foc antic. Llança boles de flama i protegeix els seus aliats amb runes.</field>
+        <field name="image">PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNTEyIDM2MCI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSIzNjAiIGZpbGw9IiMxZDRmOGMiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIxODAiIHI9IjE0MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEyIi8+PHBhdGggZmlsbD0iI2Y2ZTdiNCIgZD0iTTI1NiA2MGwyNiA5MCA5MiAzMC05MiAzMC0yNiA5MC0yNi05MC05Mi0zMCA5Mi0zMHoiLz48L3N2Zz4=</field>
+    </record>
+    <record id="personatge_borin" model="rpg.personatge">
+        <field name="name">Borin</field>
+        <field name="classe">guerrer</field>
+        <field name="nivell">9</field>
+        <field name="color">0</field>
+        <field name="descripcio">Veterà de les muntanyes. El seu escut mai no ha caigut en combat.</field>
+        <field name="image">PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNTEyIDM2MCI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSIzNjAiIGZpbGw9IiM4YzJhMWQiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIxODAiIHI9IjE0MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEyIi8+PHBhdGggZmlsbD0iI2Y2ZTdiNCIgZD0iTTI1NiA3MGwxMDAgMzZ2NzBjMCA2Mi00NCAxMDAtMTAwIDEyMi01Ni0yMi0xMDAtNjAtMTAwLTEyMnYtNzB6Ii8+PC9zdmc+</field>
+    </record>
+    <record id="personatge_nyx" model="rpg.personatge">
+        <field name="name">Nyx</field>
+        <field name="classe">lladre</field>
+        <field name="nivell">7</field>
+        <field name="color">0</field>
+        <field name="descripcio">Es mou entre ombres. Cap pany se li resisteix i cap guàrdia la sent arribar.</field>
+        <field name="image">PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNTEyIDM2MCI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSIzNjAiIGZpbGw9IiMzMzMwM2QiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIxODAiIHI9IjE0MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEyIi8+PHBhdGggZmlsbD0iI2Y2ZTdiNCIgZD0iTTI1NiA1MGwyOCA0MHYxNTBoLTI4aC0yOFY5MHoiLz48cGF0aCBmaWxsPSIjZjZlN2I0IiBkPSJNMTg2IDI0MGgxNDB2MjJIMTg2ek0yNDQgMjYyaDI0djU2aC0yNHoiLz48L3N2Zz4=</field>
+    </record>
+    <record id="personatge_lyra" model="rpg.personatge">
+        <field name="name">Lyra</field>
+        <field name="classe">arquer</field>
+        <field name="nivell">10</field>
+        <field name="color">3</field>
+        <field name="descripcio">Guardiana del bosc. La seua fletxa sempre troba l'objectiu, fins i tot a la nit.</field>
+        <field name="image">PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgNTEyIDM2MCI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSIzNjAiIGZpbGw9IiMyZjZiMzUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIxODAiIHI9IjE0MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEyIi8+PHBhdGggc3Ryb2tlPSIjZjZlN2I0IiBzdHJva2Utd2lkdGg9IjE2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0yMDAgNjBxMTcwIDEyMCAwIDI0ME0yMDAgNjB2MjQwTTE0MCAxODBoMjQwTTM0NSAxNTBsMzUgMzAtMzUgMzAiLz48L3N2Zz4=</field>
+    </record>
+
+    <record id="gremi_drac" model="rpg.gremi">
+        <field name="name">Els Fills del Drac</field>
+        <field name="lema">Units pel foc</field>
+        <field name="personatge_ids" eval="[Command.set([ref('personatge_aria'), ref('personatge_borin'), ref('personatge_nyx'), ref('personatge_lyra')])]"/>
+    </record>
+</odoo>

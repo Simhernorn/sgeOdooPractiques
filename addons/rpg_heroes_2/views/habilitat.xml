@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rpg_habilitat_view_list" model="ir.ui.view">
+        <field name="name">rpg.habilitat.list</field>
+        <field name="model">rpg.habilitat</field>
+        <field name="arch" type="xml">
+            <list default_order="poder desc" decoration-success="poder &gt;= 50">
+                <field name="name"/>
+                <field name="tipus"/>
+                <field name="poder"/>
+                <field name="personatge_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rpg_habilitat_view_form" model="ir.ui.view">
+        <field name="name">rpg.habilitat.form</field>
+        <field name="model">rpg.habilitat</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom de l'habilitat"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tipus"/>
+                            <field name="poder"/>
+                        </group>
+                        <group>
+                            <field name="personatge_id"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                    </group>
+                    <field name="descripcio" placeholder="Descripció..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rpg_habilitat_action" model="ir.actions.act_window">
+        <field name="name">Habilitats</field>
+        <field name="res_model">rpg.habilitat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,120 @@
+@font-face {
+    font-family: "RpgCinzel";
+    src: url("/rpg_cartes/static/src/fonts/Cinzel.ttf") format("truetype");
+    font-weight: 400 900;
+}
+
+/* Amplària de les cartes i fons transparent del registre */
+.o_kanban_renderer.mtg-kanban,
+.mtg-kanban .o_kanban_renderer {
+    --KanbanRecord-width: 270px;
+}
+.o_kanban_renderer .o_kanban_record:has(.mtg-card) {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.mtg-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    height: 400px;
+    padding: 10px;
+    border: 7px solid #17130f;
+    border-radius: 16px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .45);
+    color: #1d160e;
+    transition: transform .15s, box-shadow .15s;
+}
+.mtg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 22px rgba(0, 0, 0, .5);
+}
+
+/* Fons segons la classe */
+.mtg-guerrer { background: linear-gradient(160deg, #e8735a, #8c2a1d 55%, #4a120b); }
+.mtg-mag     { background: linear-gradient(160deg, #78b7ee, #1d4f8c 55%, #0b2346); }
+.mtg-lladre  { background: linear-gradient(160deg, #a7a2b5, #4b465a 55%, #1f1c28); }
+.mtg-arquer  { background: linear-gradient(160deg, #94cf7c, #2f6b35 55%, #123318); }
+
+.mtg-header,
+.mtg-type {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    background: linear-gradient(#f7eed6, #d9c8a0);
+    border: 2px solid #3b2f1c;
+    border-radius: 8px;
+}
+.mtg-name {
+    font-family: "RpgCinzel", "Palatino Linotype", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.mtg-level {
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.mtg-art {
+    height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 3px solid #3b2f1c;
+    background: #2a241b;
+}
+.mtg-art .o_field_widget,
+.mtg-art .o_field_image > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+.mtg-art img.mtg-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+}
+
+.mtg-type {
+    font-size: .85rem;
+    font-weight: 700;
+}
+.mtg-text {
+    flex: 1;
+    overflow: auto;
+    padding: 8px 10px;
+    background: #f4ead0;
+    border: 2px solid #3b2f1c;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+.mtg-text .o_field_widget {
+    white-space: pre-line;
+}
+
+/* El camp color canvia el color del marc (0 = negre) */
+.mtg-color-1 { border-color: #f06050; }
+.mtg-color-2 { border-color: #f4a460; }
+.mtg-color-3 { border-color: #f7cd1f; }
+.mtg-color-4 { border-color: #6cc1ed; }
+.mtg-color-5 { border-color: #814968; }
+.mtg-color-6 { border-color: #eb7e7f; }
+.mtg-color-7 { border-color: #2c8397; }
+.mtg-color-8 { border-color: #475577; }
+.mtg-color-9 { border-color: #d6145f; }
+.mtg-color-10 { border-color: #30c381; }
+.mtg-color-11 { border-color: #9365b8; }

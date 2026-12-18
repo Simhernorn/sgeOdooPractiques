@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="rpg_cartes_menu_root" name="Cartes RPG"/>
+    <menuitem id="rpg_cartes_menu_personatge" name="Personatges" parent="rpg_cartes_menu_root"
+              action="rpg_personatge_action" sequence="10"/>
+    <menuitem id="rpg_cartes_menu_gremi" name="Gremis" parent="rpg_cartes_menu_root"
+              action="rpg_gremi_action" sequence="20"/>
+</odoo>

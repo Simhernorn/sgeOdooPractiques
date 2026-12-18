@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Colors segons l'estat -->
+    <record id="rpg_missio_view_list" model="ir.ui.view">
+        <field name="name">rpg.missio.list</field>
+        <field name="model">rpg.missio</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'esborrany'"
+                  decoration-success="state == 'activa'"
+                  decoration-muted="state == 'completada'">
+                <field name="name"/>
+                <field name="dificultat"/>
+                <field name="recompensa_xp"/>
+                <field name="progres" widget="progressbar"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rpg_missio_view_form" model="ir.ui.view">
+        <field name="name">rpg.missio.form</field>
+        <field name="model">rpg.missio</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activar" type="object" string="Activar"
+                            class="btn-primary" invisible="state != 'esborrany'"/>
+                    <button name="action_completar" type="object" string="Completar"
+                            class="btn-primary" invisible="state != 'activa'"/>
+                    <button name="action_esborrany" type="object" string="Tornar a esborrany"
+                            invisible="state == 'esborrany'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom de la missió"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="dificultat"/>
+                            <field name="recompensa_xp"/>
+                        </group>
+                        <group>
+                            <field name="progres" widget="progressbar"
+                                   options="{'editable': true}"
+                                   readonly="state == 'completada'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripció" name="descripcio">
+                            <field name="descripcio"/>
+                        </page>
+                        <page string="Personatges" name="personatges">
+                            <field name="personatge_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="classe_id"/>
+                                    <field name="nivell"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rpg_missio_action" model="ir.actions.act_window">
+        <field name="name">Missions</field>
+        <field name="res_model">rpg.missio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
